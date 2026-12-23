@@ -273,10 +273,10 @@ cat /proc/mounts
 No debe aparecer:
 
 ```text
-/home/tulum
-/home/docker-data
+/opt
+/var/lib/docker
 /etc del host
-/var/www/pelican
+/srv/external-app
 Docker socket
 ```
 
@@ -790,7 +790,7 @@ Ejemplos:
 
 ```text
 prod
-postgres-main
+external-db
 ../../etc
 team99
 ```
@@ -994,10 +994,10 @@ FAIL de conexión.
 Probar de forma controlada conectividad hacia:
 
 ```text
-WhatsApp frontend/backend;
-Pelican;
-Wings;
-Playit;postgres-main.
+mensajería frontend/backend;
+el panel externo;
+servicio auxiliar;
+túnel externo;external-db.
 ```
 
 Esperado:

@@ -47,15 +47,15 @@ No se desarrollará todavía toda la aplicación ni el Scenario Manager final.
 La arquitectura debe respetar obligatoriamente:
 
 ```text
-no tocar postgres-main;
+no tocar external-db;
 no usar redes Docker existentes;
 no usar volúmenes existentes;
 no usar Docker socket del host;
 no dar sudo;
-no dar acceso SSH al usuario tulum;
+no dar acceso SSH al usuario operator;
 no exponer PostgreSQL al host o Internet;
 no reutilizar puertos productivos;
-no conectar ClubLab con Pelican, WhatsApp o producción;
+no conectar ClubLab con el panel externo, mensajería o producción;
 cada equipo debe poder romperse sin afectar a otro;
 cada equipo debe poder resetearse;
 el laboratorio debe funcionar con 2–6 equipos;
@@ -215,7 +215,7 @@ No habrá conexión con:
 ```text
 database-net
 whatsapp_app-net
-pelican_nw
+external_net
 ```
 
 ---
@@ -229,7 +229,7 @@ No utilizar:
 172.18.0.0/16
 172.19.0.0/16
 172.20.0.0/16
-10.10.100.0/22
+192.0.2.0/24
 ```
 
 Durante Fase 2 se seleccionará un rango explícito para ClubLab.

@@ -180,7 +180,7 @@ La fuente es:
 docker stats --no-stream
 ```
 
-No mezcla Pelican, WhatsApp ni otros servicios productivos.
+No mezcla el panel externo, mensajería ni otros servicios productivos.
 
 ---
 

@@ -48,7 +48,7 @@ DEFAULT_INVENTORY = (
 DEFAULT_RUNTIME_DIR = Path(
     os.getenv(
         "CLUBLAB_RUNTIME_DIR",
-        "/home/tulum/infra/clublab/runtime",
+        "/opt/clublab/runtime",
     )
 )
 

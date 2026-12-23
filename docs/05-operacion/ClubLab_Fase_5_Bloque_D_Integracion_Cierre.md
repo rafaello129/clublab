@@ -24,7 +24,7 @@ preflight
 
 La Fase 5 queda completa a nivel de diseño y código del control plane.
 
-La validación end-to-end sobre Tulum queda pendiente hasta que existan las imágenes, Compose y aplicación real.
+La validación end-to-end sobre LabHost queda pendiente hasta que existan las imágenes, Compose y aplicación real.
 
 ---
 
@@ -201,7 +201,7 @@ infrastructure/templates/gateway.env.example
 Runtime real:
 
 ```text
-/home/tulum/infra/clublab/runtime/
+/opt/clublab/runtime/
 ```
 
 No se generan secrets débiles automáticamente durante `deploy`.
@@ -436,8 +436,8 @@ La automatización de shutdown puede añadirse después sin modificar el modelo 
 | OP-11 | Audit no-secrets | Unit test |
 | OP-12 | Student CLI scope | Código definido; container live pendiente |
 | OP-13 | Repetibilidad | Diseño/código; live pendiente |
-| OP-14 | 4 teams | Pendiente en Tulum |
-| OP-15 | 6 teams + spare | Pendiente en Tulum |
+| OP-14 | 4 teams | Pendiente en LabHost |
+| OP-15 | 6 teams + spare | Pendiente en LabHost |
 
 ---
 
@@ -463,7 +463,7 @@ audit
 deployment manager
 ```
 
-CI no reemplaza las pruebas reales contra Docker/Tulum.
+CI no reemplaza las pruebas reales contra Docker/LabHost.
 
 ---
 

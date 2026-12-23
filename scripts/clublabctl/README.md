@@ -84,10 +84,10 @@ python3 scripts/clublabctl/clublabctl.py audit tail --lines 30
 Default:
 
 ```text
-/home/tulum/infra/clublab/runtime
+/opt/clublab/runtime
 ```
 
-Override for development/testing:
+Existing installations should set CLUBLAB_RUNTIME_DIR to their current runtime directory before upgrading. The global CLI flag takes precedence over the environment variable.
 
 ```bash
 --runtime-dir /path/to/runtime
@@ -101,12 +101,18 @@ runtime/
 ├── teams/
 │   └── teamXX.env
 ├── secrets/
+│   └── teamXX.token
 ├── state/
 │   ├── teamXX.json
 │   └── spare.json
 └── audit/
     └── clublabctl.jsonl
 ```
+
+Preflight rejects host bind mounts except the toolbox recovery file.
+For team01, mount runtime/secrets/team01.token read-only at
+/run/secrets/clublab_recovery_token. Use a separate regular file per team.
+Do not use symbolic links. Keep runtime data outside the repository.
 
 Templates live in:
 

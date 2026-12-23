@@ -377,7 +377,7 @@ usar clublabctl
 usar docker
 usar sudo
 usar systemctl del host
-acceder a Tulum directamente
+acceder a LabHost directamente
 reiniciar todos los servicios
 ejecutar reset
 ver logs técnicos del instructor

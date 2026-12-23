@@ -3,8 +3,7 @@
 **Proyecto:** Laboratorio práctico para Club de Programación  
 **Experiencia inicial:** *ClubLab #01 — Desarmando una aplicación*  
 **Duración objetivo de la primera sesión:** 2 horas  
-**Servidor base:** Tulum — Dell PowerEdge R440 / CentOS Stream 10  
-**Documento base consultado:** `01_Manual_Administracion_Servidor_Tulum (1).docx.pdf`  
+**Servidor base:** entorno Linux aislado.
 **Estado del servidor documentado en el manual:** 29 de agosto de 2026
 
 ---
@@ -157,50 +156,9 @@ Pero únicamente dentro de un entorno aislado.
 
 ---
 
-# 4. Estado base del servidor Tulum
+# 4. Evaluación del servidor
 
-Según el manual técnico de agosto de 2026, Tulum dispone de:
-
-- Dell PowerEdge R440;
-- CentOS Stream 10;
-- arquitectura x86-64;
-- 2 × Intel Xeon Silver 4208;
-- 32 CPU lógicos;
-- 77 GiB de RAM;
-- aproximadamente 1.3 TB en `/home`;
-- Docker Engine;
-- PostgreSQL central;
-- Tailscale;
-- Cloudflare Quick Tunnel;
-- SSH;
-- firewalld;
-- Cockpit;
-- scripts de respaldo y monitorización.
-
-La arquitectura documentada mantiene frontend y backend sobre loopback y PostgreSQL dentro de Docker.
-
-Ejemplo del estado documentado:
-
-```text
-Tailscale / Cloudflare
-          │
-          ▼
-      Servidor Tulum
-          │
-      Docker Engine
-       /    |    \
-Frontend Backend PostgreSQL
-```
-
-Servicios documentados:
-
-```text
-Frontend     127.0.0.1:8080
-Backend      127.0.0.1:3500
-PostgreSQL   Docker interno
-```
-
-PostgreSQL no publica `5432` hacia el host.
+Comprueba la capacidad de CPU, memoria y disco, las redes y los puertos ocupados. Guarda los resultados fuera del repositorio. Consulta la [guía de auditoría](00-auditoria/ClubLab_Fase_0_Plan_Auditoria.md).
 
 ---
 
@@ -213,12 +171,12 @@ No utilizar directamente:
 ```text
 whatsapp-backend
 whatsapp-frontend
-postgres-main
+external-db
 whatsapp_db
 whatsapp_user
 whatsapp_app-net
 postgres_postgres_data
-/home/docker-data de forma manual
+/var/lib/docker de forma manual
 ```
 
 ClubLab tendrá:
@@ -238,16 +196,16 @@ sus propios escenarios
 
 # 6. Acciones que los integrantes NO deben poder realizar sobre el host
 
-No dar acceso normal al usuario administrativo `tulum`.
+No dar acceso normal al usuario administrativo `operator`.
 
 No agregar integrantes al grupo Docker del host.
 
 No proporcionar acceso a:
 
 ```text
-/home/tulum/.ssh
-/home/tulum/backups
-/home/docker-data
+/opt/.ssh
+/opt/backups
+/var/lib/docker
 database-net productiva
 Docker socket del host
 servicios de producción
@@ -266,7 +224,7 @@ El manual del servidor advierte particularmente sobre:
 
 - `docker compose down -v`;
 - eliminación de volúmenes;
-- borrar `/home/docker-data`;
+- borrar `/var/lib/docker`;
 - publicar PostgreSQL;
 - cambiar `eno1` remotamente;
 - reiniciar NetworkManager sin plan;
@@ -304,7 +262,7 @@ El manual del servidor advierte particularmente sobre:
 
                               Docker
                                 │
-                             TULUM
+                             LABHOST
 ```
 
 ---
@@ -374,13 +332,13 @@ clublab/
 └── README.md
 ```
 
-En Tulum se buscará respetar la organización existente:
+En LabHost se buscará respetar la organización existente:
 
 ```text
-/home/tulum/apps/
+/opt/apps/
 ```
 
-sin administrar manualmente `/home/docker-data`.
+sin administrar manualmente `/var/lib/docker`.
 
 ---
 
@@ -579,7 +537,7 @@ Debe incluir:
 
 ## Objetivo
 
-Permitir experimentación sin poner en riesgo Tulum.
+Permitir experimentación sin poner en riesgo LabHost.
 
 ## Modelo
 
@@ -615,7 +573,7 @@ sin --privileged
 sin Docker socket
 sin /home del host
 sin ~/.ssh
-sin /home/docker-data
+sin /var/lib/docker
 sin database-net productiva
 sin credenciales reales
 sin acceso root al host

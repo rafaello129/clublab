@@ -332,7 +332,7 @@ No modifica estado.
 Servidor:
 
 ```text
-/home/tulum/infra/clublab/runtime/
+/opt/clublab/runtime/
 ```
 
 Versionado:
@@ -457,7 +457,7 @@ Unit tests + GitHub Actions.
 ```text
 real Compose
 real images
-Tulum runtime
+LabHost runtime
 LAN routes
 security gate
 4-team rehearsal

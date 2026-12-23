@@ -142,9 +142,9 @@ Los alumnos nunca ejecutarán `clublabctl`.
 Rutas conceptuales futuras:
 
 ```text
-/home/tulum/apps/clublab
-/home/tulum/infra/clublab
-/home/tulum/backups/clublab
+/opt/apps/clublab
+/opt/clublab
+/opt/backups/clublab
 ```
 
 Estas rutas fueron clasificadas como disponibles para ClubLab en Fase 0.
@@ -152,7 +152,7 @@ Estas rutas fueron clasificadas como disponibles para ClubLab en Fase 0.
 Estructura operativa sugerida:
 
 ```text
-/home/tulum/infra/clublab/
+/opt/clublab/
 ├── config/
 ├── teams/
 ├── runtime/
@@ -1219,7 +1219,7 @@ No aceptar strings arbitrarios como:
 ```text
 ../../
 prod
-postgres-main
+external-db
 whatsapp-backend
 ```
 
@@ -1292,7 +1292,7 @@ contenedores por team;
 volúmenes;
 ```
 
-El objetivo es detectar si Pelican u otros servicios están consumiendo más de lo esperado antes de iniciar.
+El objetivo es detectar si el panel externo u otros servicios están consumiendo más de lo esperado antes de iniciar.
 
 ---
 

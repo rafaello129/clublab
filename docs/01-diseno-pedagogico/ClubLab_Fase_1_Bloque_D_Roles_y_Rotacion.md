@@ -127,7 +127,7 @@ datos de su propio equipo desde la UI.
 ## No puede tocar
 
 ```text
-host Tulum;
+host LabHost;
 Docker del host;
 servicios productivos;
 base de datos productiva;
@@ -289,7 +289,7 @@ datos propios del equipo.
 ## No puede tocar
 
 ```text
-postgres-main;
+external-db;
 whatsapp_db;
 otros equipos;
 roles administrativos;
@@ -393,9 +393,9 @@ logs del entorno propio.
 docker del host;
 systemctl del host;
 sudo;
-Tulum;
-Pelican;
-WhatsApp;
+LabHost;
+el panel externo;
+mensajería;
 PostgreSQL productivo;
 redes productivas.
 ```

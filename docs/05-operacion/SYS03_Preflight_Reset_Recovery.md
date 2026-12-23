@@ -114,7 +114,7 @@ deploy
 real compose
 runtime env generation
 gateway
-full integration test on Tulum
+full integration test on LabHost
 ```
 
 Estos puntos se cierran en Bloque D y en la implementación de infraestructura.

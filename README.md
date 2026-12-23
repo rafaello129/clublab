@@ -1,100 +1,53 @@
 # ClubLab
 
-Laboratorio práctico de arquitectura de software para el Club de Programación.
+**Hands-on software architecture and incident troubleshooting for programming clubs and classrooms.**
 
-ClubLab está diseñado para una clase de aproximadamente 120 minutos en la que los alumnos descubren cómo se compone una aplicación moderna investigando un sistema real: navegador, frontend, API, backend, PostgreSQL, contenedores, redes, logs y fallos controlados.
+[Español](#español) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-## Objetivo
+> Early development: the pedagogical design and Python operational control plane are available. The full web application, database bootstrap and runnable container infrastructure are not yet implemented. No stable release or classroom deployment has been verified.
 
-La experiencia sigue la secuencia:
+## English
 
-```text
-observar
-→ formular una hipótesis
-→ probar
-→ reunir evidencia
-→ explicar
+ClubLab is designed as a 120-minute, team-based learning experience: observe, hypothesize, test, collect evidence and explain. The planned architecture uses React, NestJS, PostgreSQL and isolated Docker environments. Students investigate controlled incidents without access to the host Docker daemon.
+
+### Explore the current repository
+
+- [Pedagogical and technical documentation](docs/README.md)
+- [Operational CLI](scripts/clublabctl/README.md)
+- [Tests](tests/README.md)
+- [Development roadmap](docs/ROADMAP.md)
+
+The full lab is not installable yet. To inspect the operational tests, clone the repository and use Python 3.11:
+
+```sh
+git clone https://github.com/rafaello129/clublab.git
+cd clublab
+python3 scripts/clublabctl/clublabctl.py inventory validate
+python3 -m unittest discover -s tests/operation -v
 ```
 
-El alumno no construye la aplicación desde cero. Primero la desarma mentalmente y descubre cómo se conectan sus componentes.
+These checks validate the team inventory and exercise the control plane without Docker. They do not deploy containers.
 
-## Arquitectura prevista
+## Español
 
-```text
-Alumno
-  │
-  ▼
-Browser
-  │
-  ▼
-clublab-gateway
-  │
-  ├── Frontend
-  ├── API
-  └── Toolbox
-        │
-        ├── API
-        └── PostgreSQL
-```
+Laboratorio práctico de arquitectura de software para clubes de programación y aulas. Propone sesiones de 120 minutos con investigación de incidentes controlados, roles rotativos y entornos aislados.
 
-Cada equipo tendrá un entorno aislado con:
+### Prueba local con Python 3.11
 
-- frontend React + TypeScript;
-- API NestJS + TypeScript;
-- PostgreSQL;
-- toolbox web para `curl`, `psql` y utilidades de diagnóstico.
+Desde la raíz del repositorio, ejecuta los dos comandos de Python de arriba. El primero valida seis equipos y un entorno de reserva. El segundo ejecuta las pruebas sin levantar contenedores.
 
 ## Estado del proyecto
 
-| Fase | Estado |
-| --- | --- |
-| 0 — Auditoría del servidor | ✅ Completada |
-| 1 — Diseño pedagógico | ✅ Completada |
-| 2 — Arquitectura técnica | ✅ Diseño completado |
-| 3 — Seguridad y aislamiento | ✅ Diseño completado |
-| 4 — Aplicación ClubLab | ✅ Diseño completado |
-| 5 — Scenario Manager y operación | 🟡 En diseño |
-| 6 — Roles y dinámica | ⏳ Pendiente |
-| 7 — Materiales del alumno | ⏳ Pendiente |
-| 8 — Materiales del instructor | ⏳ Pendiente |
-| 9 — Ensayo completo | ⏳ Pendiente |
-| 10 — Ejecución de clase | ⏳ Pendiente |
-| 11 — Feedback y evolución | ⏳ Pendiente |
+| Fase original | Estado |
+|---|---|
+| 0–3 | Auditoría y diseño completados; seguridad empírica pendiente |
+| 4 | Diseño de aplicación completado; implementación pendiente |
+| 5 | Diseño y control plane implementados; validación real pendiente |
+| 6 | Diseño de roles completado; validación empírica pendiente |
+| 7–11 | Materiales, ensayo, ejecución y evolución pendientes |
 
-## Estructura del repositorio
+Consulta el [roadmap](docs/ROADMAP.md) para el detalle. No uses infraestructura productiva ni datos reales. El acceso a Docker del host debe quedar fuera del alcance de los alumnos.
 
-```text
-clublab/
-├── app/
-│   ├── frontend/
-│   └── backend/
-├── database/
-│   ├── migrations/
-│   ├── seeds/
-│   └── tests/
-├── infrastructure/
-│   ├── compose/
-│   ├── gateway/
-│   ├── toolbox/
-│   └── teams/
-├── scenarios/
-├── scripts/
-├── tests/
-└── docs/
-```
+## License / Licencia
 
-La documentación técnica y pedagógica vive en `docs/`. El código y la infraestructura se irán implementando después de cerrar los contratos de diseño.
-
-## Principios
-
-- No usar servicios productivos para el laboratorio.
-- Cada team tiene su propia red y base de datos.
-- El alumno nunca recibe acceso al Docker del host.
-- Los fallos son deliberados, controlados y reproducibles.
-- `recover` corrige el incidente sin borrar el trabajo del alumno.
-- `reset` devuelve un team al seed inicial.
-- Los datos del laboratorio son ficticios y desechables.
-
-## Licencia
-
-Pendiente de definir.
+Licensed under the [MIT License](LICENSE). / Publicado bajo la [licencia MIT](LICENSE).
