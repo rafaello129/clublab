@@ -1335,7 +1335,7 @@ Nunca valores reales.
 Diseño propuesto:
 
 ```text
-/home/tulum/infra/clublab/runtime/secrets/
+/opt/clublab/runtime/secrets/
 ```
 
 con archivos por team.
