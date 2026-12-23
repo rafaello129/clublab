@@ -273,7 +273,7 @@ cat /proc/mounts
 No debe aparecer:
 
 ```text
-/home/tulum
+/opt
 /home/docker-data
 /etc del host
 /var/www/pelican
