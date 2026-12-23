@@ -5,7 +5,7 @@ Runtime data does **not** live in Git.
 Expected server location:
 
 ```text
-/home/tulum/infra/clublab/runtime/
+/opt/clublab/runtime/
 ├── gateway.env
 ├── teams/
 │   ├── team01.env
