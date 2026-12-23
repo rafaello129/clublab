@@ -245,8 +245,8 @@ No agregar integrantes al grupo Docker del host.
 No proporcionar acceso a:
 
 ```text
-/home/tulum/.ssh
-/home/tulum/backups
+/opt/.ssh
+/opt/backups
 /home/docker-data
 database-net productiva
 Docker socket del host
@@ -377,7 +377,7 @@ clublab/
 En Tulum se buscará respetar la organización existente:
 
 ```text
-/home/tulum/apps/
+/opt/apps/
 ```
 
 sin administrar manualmente `/home/docker-data`.
