@@ -45,4 +45,4 @@ Consulta el [roadmap](docs/ROADMAP.md) para el detalle. No uses infraestructura 
 
 ## License / Licencia
 
-Pending maintainer approval. Public visibility does not grant an open-source license. / Pendiente de aprobación del titular; la visibilidad pública no concede una licencia de código abierto.
+Licensed under the [MIT License](LICENSE). / Publicado bajo la [licencia MIT](LICENSE).
