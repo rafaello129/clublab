@@ -332,7 +332,7 @@ No modifica estado.
 Servidor:
 
 ```text
-/home/tulum/infra/clublab/runtime/
+/opt/clublab/runtime/
 ```
 
 Versionado:
