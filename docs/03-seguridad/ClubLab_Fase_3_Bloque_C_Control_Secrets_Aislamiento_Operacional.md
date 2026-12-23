@@ -528,7 +528,7 @@ solo fuera de contenedores alumno.
 Ruta propuesta:
 
 ```text
-/home/tulum/infra/clublab/runtime/secrets/
+/opt/clublab/runtime/secrets/
 ```
 
 Ejemplo:
@@ -932,7 +932,7 @@ No una operación Docker global indiscriminada.
 Archivo host-side:
 
 ```text
-/home/tulum/infra/clublab/audit/clublabctl.log
+/opt/clublab/audit/clublabctl.log
 ```
 
 o equivalente.
@@ -1069,7 +1069,7 @@ La subnet concreta de alumnos deberá detectarse/configurarse en preflight.
 No hardcodear permanentemente:
 
 ```text
-10.10.100.0/22
+192.0.2.10/22
 ```
 
 sin validar que esa sigue siendo la LAN real.
