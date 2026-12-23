@@ -904,7 +904,7 @@ named volume exclusivo.
 No montar:
 
 ```text
-/home/tulum/apps/whatsapp
+/opt/apps/whatsapp
 /home/docker-data
 /var/www/pelican
 /etc
