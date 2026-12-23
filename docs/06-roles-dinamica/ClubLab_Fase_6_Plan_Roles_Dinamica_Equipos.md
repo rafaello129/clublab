@@ -1035,7 +1035,7 @@ diseño gráfico final de tarjetas
 manual completo del alumno
 presentación del instructor
 app/infra real
-ensayo sobre Tulum
+ensayo sobre LabHost
 ~~~
 
 Eso pertenece respectivamente a:

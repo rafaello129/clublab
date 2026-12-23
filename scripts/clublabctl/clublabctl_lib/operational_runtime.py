@@ -25,11 +25,8 @@ DANGEROUS_CAPS = {
     "SYS_MODULE",
 }
 
-SENSITIVE_HOST_PATHS = (
-    "/var/run/docker.sock",
-    "/home/docker-data",
-    "/var/www/pelican",
-)
+RECOVERY_DESTINATION = "/run/secrets/clublab_recovery_token"
+DOCKER_SOCKETS = {"/var/run/docker.sock", "/run/docker.sock"}
 
 
 class OperationalRuntime(DockerRuntime):
@@ -1019,6 +1016,26 @@ class OperationalRuntime(DockerRuntime):
 
         return conflicts
 
+    def mount_allowed(self, team: str, role: str, mount: dict[str, Any]) -> bool:
+        """Only the team's read-only recovery file may be bound from the host."""
+        destination = mount.get("Destination")
+        if destination in DOCKER_SOCKETS or mount.get("Source") in DOCKER_SOCKETS:
+            return False
+        if mount.get("Type") in {"volume", "tmpfs"}:
+            return destination != RECOVERY_DESTINATION
+
+        token = self.runtime_dir.absolute() / "secrets" / f"{team}.token"
+        return (
+            mount.get("Type") == "bind"
+            and role == "toolbox"
+            and mount.get("RW") is False
+            and destination == RECOVERY_DESTINATION
+            and mount.get("Source") == str(token)
+            and token.is_file()
+            and not token.is_symlink()
+            and not token.parent.is_symlink()
+        )
+
     def security_issues(
         self,
         team: str,
@@ -1199,35 +1216,9 @@ class OperationalRuntime(DockerRuntime):
                     f"{role}: CPU limit missing"
                 )
 
-            for mount in (
-                obj.get(
-                    "Mounts"
-                )
-                or []
-            ):
-                source = str(
-                    mount.get(
-                        "Source"
-                    )
-                    or ""
-                )
-
-                if source in (
-                    SENSITIVE_HOST_PATHS
-                ):
-                    issues.append(
-                        f"{role}: sensitive mount {source}"
-                    )
-
-                if (
-                    source == "/home/tulum"
-                    or source.startswith(
-                        "/home/tulum/apps/"
-                    )
-                ):
-                    issues.append(
-                        f"{role}: host app mount {source}"
-                    )
+            for mount in obj.get("Mounts") or []:
+                if not self.mount_allowed(team, role, mount):
+                    issues.append(f"{role}: unauthorized mount")
 
             ports = (
                 (obj.get("NetworkSettings") or {})

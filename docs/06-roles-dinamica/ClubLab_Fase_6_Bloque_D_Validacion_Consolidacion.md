@@ -28,7 +28,7 @@ No sustituye:
 
 ~~~text
 ensayo real
-prueba sobre Tulum
+prueba sobre LabHost
 medición con alumnos
 validación de tiempos con infraestructura real
 ~~~

@@ -231,7 +231,7 @@ Cada equipo tendrá:
 No se utilizará:
 
 ```text
-postgres-main
+external-db
 una DB compartida entre todos los equipos
 un schema compartido en producción
 ```
@@ -560,7 +560,7 @@ AND
 com.clublab.team=team01
 ```
 
-Esto reduce el riesgo de tocar Pelican, WhatsApp o PostgreSQL productivo.
+Esto reduce el riesgo de tocar el panel externo, mensajería o PostgreSQL productivo.
 
 ---
 
@@ -905,8 +905,8 @@ No montar:
 
 ```text
 /opt/apps/whatsapp
-/home/docker-data
-/var/www/pelican
+/var/lib/docker
+/srv/external-app
 /etc
 /run/docker.sock
 ```

@@ -1505,12 +1505,12 @@ cierre
 Los integrantes nunca necesitarán:
 
 ```text
-SSH a Tulum
-usuario tulum
+SSH a LabHost
+usuario operator
 sudo
 Docker socket
 grupo docker
-postgres-main
+external-db
 whatsapp_db
 redes productivas
 credenciales productivas

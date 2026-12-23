@@ -1,5 +1,5 @@
 # ClubLab — Plan de Fase 0
-## Auditoría y congelación del estado actual del servidor Tulum
+## Auditoría y congelación del estado actual del servidor de laboratorio
 
 **Proyecto:** ClubLab v1  
 **Fase:** 0  
@@ -13,11 +13,11 @@
 
 # 1. Propósito de la Fase 0
 
-La infraestructura documentada del servidor Tulum corresponde a un estado conocido de agosto de 2026. Antes de diseñar redes, puertos, contenedores, publicación, bases de datos o accesos para ClubLab, se debe comprobar el estado real.
+La infraestructura documentada del servidor de laboratorio corresponde a un estado conocido de agosto de 2026. Antes de diseñar redes, puertos, contenedores, publicación, bases de datos o accesos para ClubLab, se debe comprobar el estado real.
 
 Esta fase responde cuatro preguntas:
 
-1. **¿Qué existe actualmente en Tulum?**
+1. **¿Qué existe actualmente en LabHost?**
 2. **¿Qué recursos podemos utilizar sin interferir con producción?**
 3. **¿Qué componentes no debemos tocar?**
 4. **¿Qué restricciones reales debe respetar la arquitectura de ClubLab?**
@@ -50,36 +50,7 @@ La corrección se planificará posteriormente y solo si es necesaria para ClubLa
 
 # 3. Referencia base
 
-El manual del servidor documenta, entre otros componentes:
-
-```text
-Servidor físico Dell PowerEdge R440
-CentOS Stream 10
-Docker Engine
-PostgreSQL central
-Tailscale
-Cloudflare Tunnel
-SSH
-firewalld
-Cockpit
-respaldos
-monitorización
-```
-
-También documenta la separación general:
-
-```text
-Acceso externo
-      │
-      ▼
-Servidor Tulum
-      │
-  Docker Engine
-   /    |     \
-Frontend Backend PostgreSQL
-```
-
-ClubLab deberá integrarse sin asumir que esa fotografía sigue siendo idéntica.
+Registra en privado el sistema operativo, los recursos disponibles, los servicios, las redes, los respaldos y las herramientas de monitorización.
 
 ---
 
@@ -255,7 +226,7 @@ tiempo encendido
 
 ## Preguntas
 
-- ¿Sigue siendo CentOS Stream 10?
+- ¿Qué versión del sistema operativo está instalada?
 - ¿Existe ya un hostname estático?
 - ¿Cambió el kernel?
 - ¿Ha habido una actualización significativa desde el manual?
@@ -338,10 +309,10 @@ lsblk -o NAME,MODEL,SIZE,TYPE,FSTYPE,MOUNTPOINTS
 echo
 echo "===== USO PRINCIPAL ====="
 sudo du -sh \
-  /home/tulum/apps \
-  /home/tulum/infra \
-  /home/tulum/backups \
-  /home/docker-data \
+  /home/operator/apps \
+  /home/operator/infra \
+  /home/operator/backups \
+  /var/lib/docker \
   2>/dev/null
 ```
 
@@ -364,7 +335,7 @@ uso de respaldos
 No entrar a modificar:
 
 ```text
-/home/docker-data
+/var/lib/docker
 ```
 
 El directorio se trata como almacenamiento interno administrado por Docker.
@@ -463,21 +434,7 @@ Tabla:
 | Puerto | Protocolo | Dirección | Servicio | Alcance | ¿Relacionado con ClubLab? |
 |---|---|---|---|---|---|
 
-## Verificar especialmente
-
-```text
-22
-80
-443
-3500
-5432
-8080
-8090
-9090
-41641
-```
-
-No asumir que estos son los únicos puertos.
+Comprueba todos los puertos ocupados y reservados.
 
 ---
 
@@ -733,7 +690,7 @@ docker ps --filter name=postgres
 Después, si el contenedor y el acceso administrativo siguen coincidiendo con el manual:
 
 ```bash
-docker exec -it postgres-main \
+docker exec -it external-db \
   psql -U postgres_admin -d postgres
 ```
 
@@ -915,12 +872,12 @@ Confirmar las rutas disponibles para una futura instalación de ClubLab.
 ## Comandos
 
 ```bash
-echo "===== HOME TULUM ====="
-ls -la /home/tulum
+echo "===== HOME LABHOST ====="
+ls -la /home/operator
 
 echo
 echo "===== APPS ====="
-find /home/tulum/apps \
+find /home/operator/apps \
   -maxdepth 2 \
   -mindepth 1 \
   -type d \
@@ -928,7 +885,7 @@ find /home/tulum/apps \
 
 echo
 echo "===== INFRA ====="
-find /home/tulum/infra \
+find /home/operator/infra \
   -maxdepth 2 \
   -mindepth 1 \
   -type d \
@@ -936,11 +893,11 @@ find /home/tulum/infra \
 
 echo
 echo "===== SCRIPTS ====="
-ls -la /home/tulum/scripts 2>/dev/null
+ls -la /home/operator/scripts 2>/dev/null
 
 echo
 echo "===== BACKUPS ====="
-ls -la /home/tulum/backups 2>/dev/null
+ls -la /home/operator/backups 2>/dev/null
 ```
 
 ## No hacer
@@ -959,7 +916,7 @@ contenido de respaldos
 ¿Sigue teniendo sentido reservar:
 
 ```text
-/home/tulum/apps/clublab
+/home/operator/apps/clublab
 ```
 
 como futura ruta?
@@ -980,7 +937,7 @@ crontab -l
 
 echo
 echo "===== BACKUPS POSTGRES ====="
-ls -lh /home/tulum/backups/postgres 2>/dev/null | tail -10
+ls -lh /home/operator/backups/postgres 2>/dev/null | tail -10
 
 echo
 echo "===== MONITOR ====="
@@ -1047,9 +1004,9 @@ Cada componente descubierto se clasificará:
 Ejemplos probables:
 
 ```text
-postgres-main
+external-db
 volúmenes productivos
-/home/docker-data
+/var/lib/docker
 SSH
 eno1
 NetworkManager
@@ -1116,7 +1073,7 @@ Pero sí debe permitir cerrar estas decisiones:
 Ejemplo:
 
 ```text
-/home/tulum/apps/clublab
+/home/operator/apps/clublab
 ```
 
 ### D0.2 Aislamiento
@@ -1241,7 +1198,7 @@ Nunca guardar secretos.
 
 La fase se considera terminada cuando podemos responder con evidencia:
 
-- [ ] ¿Qué SO y kernel ejecuta Tulum?
+- [ ] ¿Qué SO y kernel ejecuta LabHost?
 - [ ] ¿Cuánta CPU y RAM tiene disponibles?
 - [ ] ¿Cuánto almacenamiento real queda?
 - [ ] ¿Qué interfaces de red existen?

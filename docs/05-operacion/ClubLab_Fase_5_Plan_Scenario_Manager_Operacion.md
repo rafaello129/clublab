@@ -427,8 +427,8 @@ No incluir secrets en el inventario versionado.
 Propuesta:
 
 ```text
-/home/tulum/infra/clublab/bin/clublabctl
-/home/tulum/infra/clublab/scripts/
+/opt/clublab/bin/clublabctl
+/opt/clublab/scripts/
 ```
 
 El `clublab` del alumno vive dentro de la imagen toolbox.
@@ -1004,8 +1004,8 @@ RAM total.
 Debe observar:
 
 ```text
-Pelican
-WhatsApp
+el panel externo
+mensajería
 otros contenedores
 ```
 
@@ -1048,9 +1048,9 @@ team01 toolbox   28 MiB / 256 MiB
 No mezclar:
 
 ```text
-WhatsApp
-Pelican
-postgres-main
+mensajería
+el panel externo
+external-db
 ```
 
 en la tabla principal.
@@ -1246,7 +1246,7 @@ actor.
 Ruta:
 
 ```text
-/home/tulum/infra/clublab/audit/
+/opt/clublab/audit/
 ```
 
 Formato:
@@ -1260,7 +1260,7 @@ Ejemplo:
 ```json
 {
   "ts": "2026-09-17T22:20:00-05:00",
-  "actor": "tulum",
+  "actor": "operator",
   "action": "scenario.load",
   "team": "team03",
   "scenario": "ranking-db-failure",
@@ -1622,7 +1622,7 @@ Team02 intacto.
 Intentar:
 
 ```text
-reset postgres-main
+reset external-db
 reset ../../
 scenario load team99
 ```

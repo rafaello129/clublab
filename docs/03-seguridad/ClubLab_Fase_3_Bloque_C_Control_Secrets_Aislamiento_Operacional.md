@@ -981,7 +981,7 @@ Ejemplo:
 
 ```text
 2026-09-17T20:31:04-05:00
-actor=tulum
+actor=operator
 action=scenario.load
 team=team03
 scenario=ranking-db-failure
@@ -1069,7 +1069,7 @@ La subnet concreta de alumnos deberá detectarse/configurarse en preflight.
 No hardcodear permanentemente:
 
 ```text
-192.0.2.10/22
+192.0.2.0/24
 ```
 
 sin validar que esa sigue siendo la LAN real.
@@ -1167,13 +1167,9 @@ agregar control específico.
 Desde toolbox, no debe alcanzarse:
 
 ```text
-SSH 22
-Cockpit 9090
-Caddy/Pelican 8090
-Wings 8081/2022
-WhatsApp 8080/3500
-Pelican game ports
-postgres-main
+administración remota y paneles de control
+aplicaciones y bases de datos externas
+servicios de red y túneles
 ```
 
 La lista se actualizará con preflight real.

@@ -468,7 +468,7 @@ backend internal endpoints
 images
 runtime env generation
 bootstrap service
-deployment real en Tulum
+deployment real en LabHost
 ```
 
 Por lo tanto el código es **fail-closed**: reset no puede ejecutarse accidentalmente antes de existir el manifiesto y environment esperados.

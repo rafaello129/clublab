@@ -457,7 +457,7 @@ Unit tests + GitHub Actions.
 ```text
 real Compose
 real images
-Tulum runtime
+LabHost runtime
 LAN routes
 security gate
 4-team rehearsal

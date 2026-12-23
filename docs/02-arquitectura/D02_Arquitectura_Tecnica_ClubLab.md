@@ -24,7 +24,7 @@ simple para alumnos;
 operable por un instructor.
 ```
 
-La arquitectura debe convivir con los servicios ya existentes en el servidor Tulum sin interferir con ellos.
+La arquitectura debe convivir con los servicios ya existentes en el servidor de laboratorio sin interferir con ellos.
 
 ---
 
@@ -33,19 +33,19 @@ La arquitectura debe convivir con los servicios ya existentes en el servidor Tul
 ClubLab no utilizará ni modificará:
 
 ```text
-postgres-main
+external-db
 whatsapp_db
 database-net
 whatsapp_app-net
-pelican_nw
-Pelican/Wings
-Playit
+external_net
+panel externo
+túnel externo
 Caddy productivo
 Cloudflare Quick Tunnel existente
 Tailscale Serve existente
 Docker socket para alumnos
 sudo
-SSH al usuario tulum
+SSH al usuario operator
 ```
 
 Tampoco publicará PostgreSQL.
@@ -1025,7 +1025,7 @@ Controles detallados pasan a Fase 3.
 
 # 40. Riesgos pendientes
 
-## R1 — Consumo real de Pelican
+## R1 — Consumo real del panel externo
 
 Puede reducir margen disponible.
 

@@ -982,9 +982,9 @@ Tailscale;
 Cloudflare;
 Caddy del host;
 firewalld;
-Pelican;
-Wings;
-infraestructura real de Tulum;
+el panel externo;
+servicio auxiliar;
+infraestructura real de LabHost;
 Scenario Manager interno.
 ```
 
@@ -1177,7 +1177,7 @@ El incidente solo utilizará conceptos ya descubiertos.
 
 ### DB-09
 
-La infraestructura real de Tulum permanecerá invisible para los alumnos.
+La infraestructura real de LabHost permanecerá invisible para los alumnos.
 
 ### DB-10
 

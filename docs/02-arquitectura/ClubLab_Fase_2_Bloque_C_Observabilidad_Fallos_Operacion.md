@@ -1219,7 +1219,7 @@ No aceptar strings arbitrarios como:
 ```text
 ../../
 prod
-postgres-main
+external-db
 whatsapp-backend
 ```
 
@@ -1292,7 +1292,7 @@ contenedores por team;
 volúmenes;
 ```
 
-El objetivo es detectar si Pelican u otros servicios están consumiendo más de lo esperado antes de iniciar.
+El objetivo es detectar si el panel externo u otros servicios están consumiendo más de lo esperado antes de iniciar.
 
 ---
 

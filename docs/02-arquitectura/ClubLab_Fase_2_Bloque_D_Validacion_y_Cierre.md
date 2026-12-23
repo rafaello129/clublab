@@ -132,19 +132,19 @@ La arquitectura no utiliza:
 172.18.0.0/16
 172.19.0.0/16
 172.20.0.0/16
-192.0.2.10/22 como red Docker
+192.0.2.0/24 como red Docker
 ```
 
 No toca:
 
 ```text
-postgres-main
+external-db
 database-net
 whatsapp_app-net
-pelican_nw
+external_net
 Docker Root Dir
-Pelican/Wings
-Playit
+panel externo
+túnel externo
 Caddy actual
 cloudflared-quick
 Tailscale Serve existente
@@ -215,7 +215,7 @@ overhead de Docker;
 logs efímeros.
 ```
 
-El host auditado dispone de capacidad suficiente para un piloto, pero Pelican puede incrementar uso significativamente.
+Verifica la capacidad antes del piloto, considerando los picos de consumo de otros servicios.
 
 Por tanto:
 

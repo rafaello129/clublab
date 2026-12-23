@@ -81,7 +81,7 @@ y no únicamente de instrucciones escritas.
 Se definen cuatro zonas de confianza:
 
 ```text
-Z0 — Host Tulum
+Z0 — Host LabHost
 Z1 — Control del instructor
 Z2 — Entorno del equipo
 Z3 — Alumno / navegador
@@ -126,11 +126,11 @@ Caddy existente.
 ## Servicios reales
 
 ```text
-WhatsApp;
-postgres-main;
-Pelican;
-Wings;
-Playit;
+mensajería;
+external-db;
+el panel externo;
+servicio auxiliar;
+túnel externo;
 Cloudflare;
 backups.
 ```
@@ -534,13 +534,13 @@ No montar:
 
 ```text
 /var/run/docker.sock
-/home/docker-data
+/var/lib/docker
 /etc
 /proc host
 /sys host
 /dev host
-/home/tulum
-/var/www/pelican
+/home/operator
+/srv/external-app
 ```
 
 Tampoco:
@@ -897,7 +897,7 @@ Ejemplo:
 
 ```text
 chmod 600
-owner: tulum
+owner: operator
 ```
 
 No es necesario introducir Vault/KMS en esta etapa.

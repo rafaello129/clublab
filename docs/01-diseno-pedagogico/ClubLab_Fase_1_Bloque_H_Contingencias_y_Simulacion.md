@@ -1412,10 +1412,10 @@ Esto facilita evaluación de la experiencia.
 La sesión no necesita exponer:
 
 ```text
-Tulum real;
+LabHost real;
 Docker socket;
 sudo;
-postgres-main;
+external-db;
 credenciales productivas;
 redes productivas.
 ```

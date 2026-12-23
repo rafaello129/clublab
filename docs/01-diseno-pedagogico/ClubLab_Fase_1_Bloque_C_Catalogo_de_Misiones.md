@@ -69,7 +69,7 @@ Todas las misiones deben cumplir:
 5. Tener tres niveles de pista.
 6. Tener extensión opcional.
 7. Tener tiempo máximo.
-8. No requerir acceso al host Tulum.
+8. No requerir acceso al host LabHost.
 9. No depender de memorizar sintaxis.
 10. Terminar con una breve reflexión:
     “¿Qué acabamos de descubrir?”

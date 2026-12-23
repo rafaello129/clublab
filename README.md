@@ -17,19 +17,24 @@ ClubLab is designed as a 120-minute, team-based learning experience: observe, hy
 - [Tests](tests/README.md)
 - [Development roadmap](docs/ROADMAP.md)
 
-The full lab is not installable yet. To inspect the operational tests, clone the repository and use Python 3:
+The full lab is not installable yet. To inspect the operational tests, clone the repository and use Python 3.11:
 
 ```sh
 git clone https://github.com/rafaello129/clublab.git
 cd clublab
-python -m unittest discover -s tests/operation
+python3 scripts/clublabctl/clublabctl.py inventory validate
+python3 -m unittest discover -s tests/operation -v
 ```
 
-This command is a proposed local check, not a verified deployment.
+These checks validate the team inventory and exercise the control plane without Docker. They do not deploy containers.
 
 ## Español
 
 Laboratorio práctico de arquitectura de software para clubes de programación y aulas. Propone sesiones de 120 minutos con investigación de incidentes controlados, roles rotativos y entornos aislados.
+
+### Prueba local con Python 3.11
+
+Desde la raíz del repositorio, ejecuta los dos comandos de Python de arriba. El primero valida seis equipos y un entorno de reserva. El segundo ejecuta las pruebas sin levantar contenedores.
 
 ## Estado del proyecto
 

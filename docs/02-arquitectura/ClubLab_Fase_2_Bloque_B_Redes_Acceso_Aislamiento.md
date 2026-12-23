@@ -93,7 +93,7 @@ pero como:
 
 > **contenedor independiente de ClubLab**
 
-No se modificará el Caddy existente que actualmente sirve Pelican.
+No se modificará el Caddy existente que actualmente sirve el panel externo.
 
 Nombre:
 
@@ -714,7 +714,7 @@ para redes Docker de ClubLab.
 No se superpone con lo observado en Fase 0:
 
 ```text
-LAN              192.0.2.10/22
+LAN              192.0.2.0/24
 Docker actual     172.17.0.0/16
                   172.18.0.0/16
                   172.19.0.0/16
@@ -839,27 +839,7 @@ debe confirmar que siguen disponibles.
 
 # 34. No reutilizar puertos existentes
 
-No se utilizarán:
-
-```text
-22
-443
-631
-2022
-3500
-5432
-8080
-8081
-8090
-8443
-8444
-9090
-2019
-25567
-25568
-```
-
-ni otros detectados como ocupados durante el preflight.
+Excluir todos los puertos reservados u ocupados durante el preflight.
 
 ---
 

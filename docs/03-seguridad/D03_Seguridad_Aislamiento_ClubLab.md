@@ -5,7 +5,7 @@
 **Fase:** 3 — Seguridad y aislamiento  
 **Estado:** FINAL DE DISEÑO — VALIDACIÓN EMPÍRICA PENDIENTE  
 **Entradas:** D00 + D01 + D02  
-**Ámbito:** Host Tulum + entornos Team01–Team06 + Spare
+**Ámbito:** Host LabHost + entornos Team01–Team06 + Spare
 
 ---
 
@@ -40,7 +40,7 @@ La seguridad se basa en controles técnicos, no únicamente en instrucciones.
 # 2. Modelo de confianza
 
 ```text
-Z0 — HOST TULUM
+Z0 — HOST LABHOST
      Docker Engine
      filesystem
      servicios productivos
@@ -87,11 +87,11 @@ Tailscale.
 Producción:
 
 ```text
-WhatsApp;
-postgres-main;
-Pelican;
-Wings;
-Playit;
+mensajería;
+external-db;
+el panel externo;
+servicio auxiliar;
+túnel externo;
 Caddy existente.
 ```
 
@@ -422,12 +422,12 @@ Prohibido:
 
 ```text
 /var/run/docker.sock
-/home/docker-data
+/var/lib/docker
 /opt
 /etc host
 /proc host
 /sys host
-/var/www/pelican
+/srv/external-app
 host devices
 ```
 
@@ -1001,13 +1001,9 @@ Docker networks siguen siendo la frontera principal.
 Toolbox no debe alcanzar:
 
 ```text
-SSH 22
-Cockpit 9090
-WhatsApp 8080/3500
-Pelican/Wings
-Playit
-postgres-main
-Tailscale services
+administración remota y paneles de control
+aplicaciones y bases de datos externas
+servicios de red y túneles
 ```
 
 Esto se valida, no se asume.

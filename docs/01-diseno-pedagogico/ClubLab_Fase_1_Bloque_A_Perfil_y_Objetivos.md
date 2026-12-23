@@ -333,8 +333,8 @@ La implementación pertenece a fases posteriores.
 El participante nunca debe necesitar:
 
 ```text
-SSH al servidor Tulum;
-usuario tulum;
+SSH al servidor de laboratorio;
+usuario operator;
 Docker del host;
 sudo;
 credenciales productivas;
