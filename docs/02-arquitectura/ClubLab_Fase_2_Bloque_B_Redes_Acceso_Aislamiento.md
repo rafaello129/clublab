@@ -150,17 +150,17 @@ Spare   → 8219
 Ejemplo, si la IP LAN de la sesión es:
 
 ```text
-10.10.100.41
+192.0.2.10
 ```
 
 entonces:
 
 ```text
 Team 01
-http://10.10.100.41:8211
+http://192.0.2.10:8211
 
 Team 02
-http://10.10.100.41:8212
+http://192.0.2.10:8212
 ```
 
 La IP no debe quedar hardcodeada en los materiales permanentes.
@@ -207,7 +207,7 @@ La interfaz `eno1` utiliza DHCP.
 Por tanto, no se fijará permanentemente:
 
 ```text
-10.10.100.41
+192.0.2.10
 ```
 
 en Compose.
@@ -221,7 +221,7 @@ CLUBLAB_BIND_IP
 Ejemplo en una sesión:
 
 ```text
-CLUBLAB_BIND_IP=10.10.100.41
+CLUBLAB_BIND_IP=192.0.2.10
 ```
 
 Antes del despliegue se comprobará que esa IP:
@@ -364,9 +364,9 @@ Así el alumno utiliza una única dirección base.
 Ejemplo:
 
 ```text
-http://10.10.100.41:8211/
-http://10.10.100.41:8211/api/ranking
-http://10.10.100.41:8211/terminal/
+http://192.0.2.10:8211/
+http://192.0.2.10:8211/api/ranking
+http://192.0.2.10:8211/terminal/
 ```
 
 ---
@@ -714,7 +714,7 @@ para redes Docker de ClubLab.
 No se superpone con lo observado en Fase 0:
 
 ```text
-LAN              10.10.100.0/22
+LAN              192.0.2.10/22
 Docker actual     172.17.0.0/16
                   172.18.0.0/16
                   172.19.0.0/16
