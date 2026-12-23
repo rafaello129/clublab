@@ -201,7 +201,7 @@ infrastructure/templates/gateway.env.example
 Runtime real:
 
 ```text
-/home/tulum/infra/clublab/runtime/
+/opt/clublab/runtime/
 ```
 
 No se generan secrets débiles automáticamente durante `deploy`.
