@@ -423,7 +423,7 @@ Prohibido:
 ```text
 /var/run/docker.sock
 /home/docker-data
-/home/tulum
+/opt
 /etc host
 /proc host
 /sys host
@@ -771,7 +771,7 @@ inventario runtime completo.
 Host-side:
 
 ```text
-/home/tulum/infra/clublab/runtime/secrets/
+/opt/clublab/runtime/secrets/
 ```
 
 Permisos:
