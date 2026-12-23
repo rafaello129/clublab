@@ -132,7 +132,7 @@ La arquitectura no utiliza:
 172.18.0.0/16
 172.19.0.0/16
 172.20.0.0/16
-10.10.100.0/22 como red Docker
+192.0.2.10/22 como red Docker
 ```
 
 No toca:
